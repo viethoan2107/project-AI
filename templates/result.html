@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết Quả Phân Tích AI</title>
+    <style>
+        :root{
+            --primary:#16324f;
+            --secondary:#2f80ed;
+            --warning:#f39c12;
+            --success:#1f9d63;
+            --danger:#d64545;
+            --bg:#f4f7fb;
+            --card:#ffffff;
+            --text:#1f2937;
+            --muted:#6b7280;
+            --border:#e5e7eb;
+            --soft:#eff6ff;
+            --soft-green:#eefbf4;
+            --soft-orange:#fff7ed;
+        }
+        *{box-sizing:border-box}
+        body{
+            font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+            background:linear-gradient(180deg,#f4f7fb 0%,#eef3f9 100%);
+            margin:0;
+            color:var(--text);
+            padding:28px 14px;
+        }
+        .container{
+            max-width:1100px;
+            margin:0 auto;
+            background:var(--card);
+            border-radius:20px;
+            box-shadow:0 18px 42px rgba(15,23,42,0.08);
+            padding:30px;
+            border:1px solid rgba(15,23,42,0.05);
+        }
+        h1{
+            margin:0 0 10px;
+            text-align:center;
+            color:var(--primary);
+            font-size:2rem;
+        }
+        .subtitle{
+            text-align:center;
+            color:var(--muted);
+            font-size:15px;
+            margin-bottom:24px;
+            line-height:1.7;
+        }
+        .section-title{
+            font-size:1.15rem;
+            color:var(--primary);
+            margin:30px 0 14px;
+            padding-left:12px;
+            border-left:4px solid var(--secondary);
+        }
+        .metrics-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+            gap:14px;
+        }
+        .metric-box{
+            background:#f8fafc;
+            border:1px solid var(--border);
+            border-radius:14px;
+            padding:18px 14px;
+            text-align:center;
+        }
+        .metric-title{
+            font-size:13px;
+            color:var(--muted);
+            margin-bottom:7px;
+        }
+        .metric-value{
+            display:block;
+            font-size:28px;
+            font-weight:800;
+            color:var(--primary);
+        }
+        .result-box{
+            background:linear-gradient(180deg,#eff6ff 0%,#f7fbff 100%);
+            border:1px solid #dbe7f3;
+            border-left:6px solid var(--primary);
+            padding:22px;
+            border-radius:16px;
+            line-height:1.8;
+        }
+        .result-box p{margin:8px 0}
+        .highlight{
+            display:inline-block;
+            padding:4px 10px;
+            border-radius:999px;
+            background:#fff;
+            border:1px solid #dbe4ec;
+            font-weight:700;
+            color:var(--secondary);
+        }
+        .special-alert{
+            margin-top:18px;
+            background:var(--soft-orange);
+            border:1px solid #fed7aa;
+            border-left:5px solid var(--warning);
+            border-radius:14px;
+            padding:18px 20px;
+        }
+        .special-alert h4{
+            margin:0 0 8px;
+            color:#b45309;
+        }
+        .special-alert p{
+            margin:0;
+            line-height:1.75;
+            color:#7c2d12;
+        }
+        .doctor-grid{
+            display:grid;
+            grid-template-columns:1.4fr 0.9fr;
+            gap:18px;
+        }
+        .card{
+            background:#fff;
+            border:1px solid var(--border);
+            border-radius:16px;
+            padding:20px;
+        }
+        .doctor-box{
+            background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%);
+        }
+        .doctor-box p{
+            margin:0 0 14px;
+            line-height:1.85;
+            color:#334155;
+        }
+        .mini-card{
+            background:var(--soft);
+            border:1px solid #dbe7f3;
+            border-radius:14px;
+            padding:16px;
+            margin-bottom:12px;
+        }
+        .mini-card strong{
+            display:block;
+            color:var(--primary);
+            margin-bottom:6px;
+        }
+        .priority-list{
+            margin:0;
+            padding-left:18px;
+            line-height:1.8;
+            color:#334155;
+        }
+        .advice-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:18px;
+        }
+        .advice-box{
+            background:#fff;
+            border:1px solid var(--border);
+            border-radius:16px;
+            padding:20px;
+            white-space:pre-line;
+            line-height:1.9;
+            position:relative;
+            overflow:hidden;
+        }
+        .advice-box::before{
+            content:'';
+            position:absolute;
+            left:0; top:0;
+            width:5px; height:100%;
+            background:var(--success);
+        }
+        .advice-box.workout::before{
+            background:var(--secondary);
+        }
+        .advice-box h4{
+            margin:0 0 12px;
+            color:var(--primary);
+        }
+        .plan-head{
+            background:linear-gradient(180deg,#eefbf4 0%,#f7fff9 100%);
+            border:1px solid #d1fae5;
+            border-radius:16px;
+            padding:18px 20px;
+            margin-bottom:16px;
+        }
+        .plan-head h4{
+            margin:0 0 8px;
+            color:var(--success);
+            font-size:1.08rem;
+        }
+        .plan-meta{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:14px;
+            margin-top:14px;
+        }
+        .plan-meta .meta-box{
+            background:#fff;
+            border:1px solid #d9f0e3;
+            border-radius:12px;
+            padding:14px;
+        }
+        .plan-meta .meta-box strong{
+            display:block;
+            margin-bottom:6px;
+            color:var(--primary);
+        }
+        .principles{
+            margin:0;
+            padding-left:18px;
+            line-height:1.8;
+            color:#334155;
+        }
+        .week-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:16px;
+        }
+        .day-card{
+            background:#fff;
+            border:1px solid var(--border);
+            border-radius:16px;
+            padding:18px;
+            box-shadow:0 6px 18px rgba(15,23,42,0.04);
+        }
+        .day-card h5{
+            margin:0 0 12px;
+            color:var(--primary);
+            font-size:1rem;
+        }
+        .day-row{
+            margin-bottom:10px;
+            line-height:1.65;
+            color:#334155;
+            font-size:14px;
+        }
+        .day-row strong{
+            color:#0f172a;
+        }
+        .focus-tag{
+            display:inline-block;
+            margin-top:6px;
+            padding:6px 10px;
+            border-radius:999px;
+            font-size:12px;
+            font-weight:700;
+            background:#eef2ff;
+            color:#3730a3;
+        }
+        .note-box{
+            margin-top:16px;
+            background:#f8fafc;
+            border:1px dashed #cbd5e1;
+            border-radius:14px;
+            padding:16px;
+            line-height:1.8;
+            color:#475569;
+        }
+        .button{
+            display:block;
+            margin-top:28px;
+            text-align:center;
+            text-decoration:none;
+            background:var(--primary);
+            color:#fff;
+            border-radius:14px;
+            padding:15px 18px;
+            font-weight:700;
+            transition:all .25s ease;
+        }
+        .button:hover{
+            transform:translateY(-2px);
+            background:#10263d;
+        }
+        @media (max-width:900px){
+            .doctor-grid,.advice-grid,.plan-meta{
+                grid-template-columns:1fr;
+            }
+        }
+        @media (max-width:640px){
+            .container{padding:20px 16px}
+            h1{font-size:1.55rem}
+            .metric-value{font-size:24px}
+            .subtitle{font-size:14px}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>BÁO CÁO PHÂN TÍCH CHỈ SỐ CƠ THỂ</h1>
+        <div class="subtitle">
+            Kết quả dưới đây được tổng hợp từ <strong>chỉ số chiều cao - cân nặng</strong> và <strong>dữ liệu ước lượng từ ảnh camera</strong>,
+            sau đó chuyển thành phần nhận định theo hướng chăm sóc sức khỏe dễ hiểu hơn.
+        </div>
+
+        <div class="section-title">📊 Chỉ số sức khỏe cơ bản</div>
+        <div class="metrics-grid">
+            <div class="metric-box"><div class="metric-title">BMI</div><span class="metric-value">{{ bmi }}</span></div>
+            <div class="metric-box"><div class="metric-title">WHtR</div><span class="metric-value">{{ whtr }}</span></div>
+            <div class="metric-box"><div class="metric-title">BFP</div><span class="metric-value">{{ bfp }}%</span></div>
+            <div class="metric-box"><div class="metric-title">BMR ước tính</div><span class="metric-value">{{ bmr }}</span></div>
+            <div class="metric-box"><div class="metric-title">TDEE ước tính</div><span class="metric-value">{{ tdee }}</span></div>
+        </div>
+
+        <div class="section-title">📐 Dữ liệu camera</div>
+        <div class="metrics-grid">
+            <div class="metric-box"><div class="metric-title">Vai / Hông</div><span class="metric-value">{{ shoulder_hip_ratio }}</span></div>
+            <div class="metric-box"><div class="metric-title">Eo / Hông</div><span class="metric-value">{{ waist_hip_ratio }}</span></div>
+            <div class="metric-box"><div class="metric-title">Eo ước lượng</div><span class="metric-value">{{ estimated_waist_cm }}</span></div>
+            <div class="metric-box"><div class="metric-title">Bề ngang eo</div><span class="metric-value">{{ front_waist_width_cm }}</span></div>
+            <div class="metric-box"><div class="metric-title">Bề dày eo</div><span class="metric-value">{{ side_waist_depth_cm }}</span></div>
+        </div>
+
+        <div class="note-box">
+            Hệ thống hiện đang hiện cả <strong>eo ước lượng theo cm</strong> và 2 số debug để bạn dễ kiểm tra xem camera đang hụt ở chiều ngang hay chiều dày của eo.
+        </div>
+
+        <div class="section-title">🤖 Kết luận tổng quát từ AI</div>
+        <div class="result-box">
+            <p>Thể trạng cơ bản: <span class="highlight">{{ status }}</span></p>
+            <p>Vóc dáng chính: <span class="highlight">{{ shape_display }}</span></p>
+            <p>Mức rủi ro:
+                <span class="highlight" style="color:{% if risk == 'Cao' %}var(--danger){% elif risk == 'Trung bình' %}var(--warning){% else %}var(--success){% endif %};">
+                    {{ risk }}
+                </span>
+            </p>
+            <p>Lưu ý đặc biệt: <span class="highlight">{{ special_display }}</span></p>
+        </div>
+
+        {% if is_special %}
+        <div class="special-alert">
+            <h4>⚠️ Hệ thống có phát hiện điểm cần lưu ý riêng</h4>
+            <p>
+                Trường hợp này không nên đọc kết quả chỉ theo BMI. Phần tư vấn bên dưới đã được ưu tiên viết theo hướng
+                kết hợp thêm dữ liệu từ ảnh và nguy cơ phân bố mỡ cơ thể.
+            </p>
+        </div>
+        {% endif %}
+
+        <div class="section-title">🩺 Nhận định theo hướng bác sĩ tư vấn</div>
+        <div class="doctor-grid">
+            <div class="card doctor-box">
+                <p>{{ doctor_report.numeric_summary }}</p>
+                <p>{{ doctor_report.image_summary }}</p>
+                <p>{{ doctor_report.consistency_summary }}</p>
+                <p><strong>Kết luận:</strong> {{ doctor_report.conclusion }}</p>
+            </div>
+            <div class="card">
+                <div class="mini-card">
+                    <strong>Ưu tiên theo dõi</strong>
+                    <ul class="priority-list">
+                        {% for item in doctor_report.priorities %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="mini-card">
+                    <strong>BMR / TDEE đang dùng để tham khảo</strong>
+                    <div style="line-height:1.75;color:#334155;">
+                        BMR: <strong>{{ bmr }}</strong> kcal/ngày<br>
+                        TDEE: <strong>{{ tdee }}</strong> kcal/ngày
+                    </div>
+                </div>
+                <div class="mini-card" style="margin-bottom:0;">
+                    <strong>Gợi ý đọc kết quả</strong>
+                    <div style="line-height:1.75;color:#334155;">
+                        BMI cho biết cân nặng tương quan với chiều cao, còn ảnh giúp nhìn rõ hơn cách mỡ phân bố ở bụng, vai và hông.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">🥗 Gợi ý dinh dưỡng và tập luyện từ hệ thống</div>
+        <div class="advice-grid">
+            <div class="advice-box">
+                <h4>Dinh dưỡng</h4>
+                {{ nutrition }}
+            </div>
+            <div class="advice-box workout">
+                <h4>Tập luyện & theo dõi</h4>
+                {{ workout }}
+            </div>
+        </div>
+
+        <div class="section-title">📅 Chế độ ăn uống theo lịch trình 1 tuần</div>
+        <div class="plan-head">
+            <h4>{{ meal_plan.title }}</h4>
+            <div style="line-height:1.8;color:#334155;">{{ meal_plan.goal }}</div>
+            <div class="plan-meta">
+                <div class="meta-box">
+                    <strong>Khung năng lượng tham khảo</strong>
+                    <div style="line-height:1.75;color:#334155;">{{ meal_plan.calories }}</div>
+                </div>
+                <div class="meta-box">
+                    <strong>Nguyên tắc chính</strong>
+                    <ul class="principles">
+                        {% for item in meal_plan.principles %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="week-grid">
+            {% for day in meal_plan.days %}
+            <div class="day-card">
+                <h5>{{ day.day }}</h5>
+                <div class="day-row"><strong>Sáng:</strong> {{ day.breakfast }}</div>
+                <div class="day-row"><strong>Trưa:</strong> {{ day.lunch }}</div>
+                <div class="day-row"><strong>Phụ:</strong> {{ day.snack }}</div>
+                <div class="day-row"><strong>Tối:</strong> {{ day.dinner }}</div>
+                <span class="focus-tag">{{ day.focus }}</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="note-box">
+            {{ meal_plan.feasibility_note }} Với người còn đang trong tuổi phát triển, có bệnh nền, hoặc có biểu hiện mệt kéo dài,
+            phần ăn nên được chỉnh lại bởi bác sĩ hoặc chuyên gia dinh dưỡng.
+        </div>
+
+        <a href="/" class="button">🔄 Phân tích lại</a>
+    </div>
+</body>
+</html>

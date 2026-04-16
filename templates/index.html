@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Phân Tích Vóc Dáng Pro</title>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #e9ecef; display: flex; justify-content: center; padding: 30px; margin: 0; }
+        .main-wrapper { display: flex; gap: 30px; max-width: 1100px; width: 100%; flex-wrap: wrap; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); flex: 1; min-width: 320px; }
+        h2 { color: #2c3e50; text-align: center; margin-top: 0; }
+        label { font-weight: bold; margin-top: 12px; display: block; color: #34495e; font-size: 14px; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #bdc3c7; border-radius: 6px; box-sizing: border-box; font-size: 15px; }
+        .camera-box { background: #000; border-radius: 12px; overflow: hidden; position: relative; min-height: 440px; }
+        video, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        canvas { z-index: 10; }
+        .btn-scan, .btn-submit { border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-scan { background-color: #3498db; color: white; padding: 12px; width: calc(100% - 30px); font-size: 16px; position: absolute; left: 15px; bottom: 15px; z-index: 20; }
+        .btn-submit { background-color: #27ae60; color: white; padding: 15px; width: 100%; font-size: 18px; margin-top: 25px; }
+        .btn-scan:hover { background-color: #2980b9; }
+        .btn-submit:hover { background-color: #2ecc71; }
+        .auto-filled { background-color: #e8f8f5; border: 2px solid #2ecc71; color: #27ae60; font-weight: bold; }
+        .hint { font-size: 12px; color: #7f8c8d; font-weight: normal; }
+        .status-box { text-align: center; font-weight: bold; margin-top: 15px; min-height: 24px; line-height: 1.5; }
+        .step-card { background: #f8fafc; border: 1px solid #dbe7f1; border-radius: 10px; padding: 14px; margin-top: 16px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .tips-box { margin-top: 14px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 12px 14px; color: #7c2d12; font-size: 13px; line-height: 1.7; }
+        .tips-box strong { color: #9a3412; }
+        @media (max-width: 900px) { .main-wrapper { flex-direction: column; } .grid-2 { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="container">
+            <h2>NHẬP THÔNG SỐ CƠ SỞ</h2>
+            <form action="/analyze" method="POST" id="main-form">
+                <label>Giới tính:</label>
+                <select name="gender"><option value="1">Nam</option><option value="0">Nữ</option></select>
+
+                <div class="grid-2">
+                    <div><label>Tuổi:</label><input type="number" name="age" id="age_input" required></div>
+                    <div><label>Chiều cao (cm):</label><input type="number" name="height" id="height_input" required></div>
+                </div>
+
+                <div class="grid-2">
+                    <div><label>Cân nặng (kg):</label><input type="number" step="0.1" name="weight" id="weight_input" required></div>
+                    <div><label>Tỷ lệ Vai / Hông <span class="hint">(AI tự quét)</span>:</label><input type="text" id="display_shoulder_hip_ratio" readonly></div>
+                </div>
+
+                <div class="grid-2">
+                    <div><label>Tỷ lệ Eo / Hông ước lượng <span class="hint">(AI tự quét từ 2 tư thế)</span>:</label><input type="text" id="display_waist_hip_ratio" readonly></div>
+                    <div><label>Eo ước lượng (cm) <span class="hint">(để bạn kiểm tra)</span>:</label><input type="text" id="display_estimated_waist_cm" readonly></div>
+                </div>
+
+                <div class="grid-2">
+                    <div><label>Bề ngang eo mặt trước (cm) <span class="hint">(debug)</span>:</label><input type="text" id="display_front_waist_width_cm" readonly></div>
+                    <div><label>Bề dày eo mặt nghiêng (cm) <span class="hint">(debug)</span>:</label><input type="text" id="display_side_waist_depth_cm" readonly></div>
+                </div>
+
+                <input type="hidden" name="shoulder_hip_ratio" id="shoulder_hip_ratio">
+                <input type="hidden" name="waist_hip_ratio" id="waist_hip_ratio">
+                <input type="hidden" name="estimated_waist_cm" id="estimated_waist_cm">
+                <input type="hidden" name="front_waist_width_cm" id="front_waist_width_cm">
+                <input type="hidden" name="side_waist_depth_cm" id="side_waist_depth_cm">
+
+                <button type="submit" class="btn-submit">🚀 TIẾN HÀNH PHÂN TÍCH</button>
+            </form>
+        </div>
+
+        <div class="container" style="display:flex; flex-direction:column;">
+            <h2>CHỤP 2 TƯ THẾ BẰNG CAMERA</h2>
+            <p style="text-align:center; color:#7f8c8d; font-size:14px; margin-top:0;">
+                Hệ thống sẽ lấy ảnh <strong>chính diện</strong>, sau đó chuyển sang ảnh <strong>nghiêng</strong>.
+                Bản này đã nới nhẹ điều kiện nhận người, nhưng siết chặt hơn việc kiểm tra <strong>lưng thẳng / không chúi người ra trước</strong>.
+            </p>
+
+            <div class="step-card">
+                <strong id="step_title">Bước 1: Ảnh chính diện</strong>
+                <div id="step_hint" style="margin-top:6px; color:#4b5563; font-size:14px;">Đứng thẳng, chính diện với camera, thấy rõ toàn thân và giữ yên khoảng 2 giây.</div>
+            </div>
+
+            <div class="tips-box">
+                <strong>Mẹo để scan ổn hơn:</strong><br>
+                1. Đặt camera ngang bụng hoặc ngang ngực, không chĩa từ quá thấp.<br>
+                2. Đứng cách camera vừa phải, không nghiêng đầu hay rướn bụng ra trước.<br>
+                3. Ở bước ảnh nghiêng, chỉ xoay người 90° nhưng vẫn giữ lưng tương đối thẳng.
+            </div>
+
+            <div class="camera-box">
+                <video id="video_feed" autoplay playsinline></video>
+                <canvas id="output_canvas"></canvas>
+                <button type="button" class="btn-scan" id="start_cam_btn" onclick="startCamera()">BẬT CAMERA & BẮT ĐẦU CHỤP</button>
+            </div>
+
+            <p id="status_text" class="status-box" style="color:#e67e22;">Camera đang tắt</p>
+        </div>
+    </div>
+
+    <script>
+        const videoElement = document.getElementById('video_feed');
+        const canvasElement = document.getElementById('output_canvas');
+        const canvasCtx = canvasElement.getContext('2d');
+
+        let camera = null;
+        let holdTimer = null;
+        let stage = 'front';
+        let isScanned = false;
+        let capturedFront = null;
+
+        const FRONT_WAIST_CORRECTION = 1.06;
+        const SIDE_WAIST_CORRECTION = 1.08;
+        const HOLD_MS = 2000;
+        const HUMAN_VISIBILITY = 0.52;
+        const STRICT_VISIBILITY = 0.60;
+
+        const pose = new Pose({ locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/pose/${file}` });
+        pose.setOptions({
+            modelComplexity: 1,
+            smoothLandmarks: true,
+            minDetectionConfidence: 0.50,
+            minTrackingConfidence: 0.50
+        });
+        pose.onResults(onResults);
+
+        function setStatus(text, color = '#e67e22') {
+            const el = document.getElementById('status_text');
+            el.innerText = text;
+            el.style.color = color;
+        }
+
+        function setStepUI() {
+            const title = document.getElementById('step_title');
+            const hint = document.getElementById('step_hint');
+
+            if (stage === 'front') {
+                title.innerText = 'Bước 1: Ảnh chính diện';
+                hint.innerText = 'Đứng thẳng, chính diện với camera, hai vai cân, thấy rõ toàn thân và giữ yên khoảng 2 giây.';
+            } else if (stage === 'side') {
+                title.innerText = 'Bước 2: Ảnh nghiêng';
+                hint.innerText = 'Quay nghiêng gần 90 độ, thả lỏng bụng nhưng không chúi người ra trước, giữ yên khoảng 2 giây.';
+            } else {
+                title.innerText = 'Hoàn tất';
+                hint.innerText = 'Hệ thống đã đủ dữ liệu và đang gửi phân tích.';
+            }
+        }
+
+        function resetOutputs() {
+            [
+                'display_shoulder_hip_ratio', 'display_waist_hip_ratio', 'display_estimated_waist_cm',
+                'display_front_waist_width_cm', 'display_side_waist_depth_cm',
+                'shoulder_hip_ratio', 'waist_hip_ratio', 'estimated_waist_cm',
+                'front_waist_width_cm', 'side_waist_depth_cm'
+            ].forEach(id => document.getElementById(id).value = '');
+
+            [
+                'display_shoulder_hip_ratio', 'display_waist_hip_ratio', 'display_estimated_waist_cm',
+                'display_front_waist_width_cm', 'display_side_waist_depth_cm'
+            ].forEach(id => document.getElementById(id).classList.remove('auto-filled'));
+        }
+
+        function clearHoldTimer() {
+            if (holdTimer) {
+                clearTimeout(holdTimer);
+                holdTimer = null;
+            }
+        }
+
+        function getRequiredNumber(id, label) {
+            const val = parseFloat(document.getElementById(id).value);
+            if (!val || val <= 0) throw new Error(`Vui lòng nhập ${label} hợp lệ trước khi bật camera.`);
+            return val;
+        }
+
+        function getMidpoint(a, b) {
+            return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        }
+
+        function isVisibleEnough(point, minVis = HUMAN_VISIBILITY) {
+            return point && (point.visibility ?? 1) >= minVis;
+        }
+
+        function getLowestVisiblePoint(lm) {
+            const candidateIds = [31, 32, 29, 30, 27, 28, 25, 26];
+            const visible = candidateIds
+                .map(id => lm[id])
+                .filter(point => isVisibleEnough(point, 0.40));
+
+            if (!visible.length) return null;
+            return visible.reduce((best, current) => current.y > best.y ? current : best);
+        }
+
+        function getBodyHeightPx(lm) {
+            const lowest = getLowestVisiblePoint(lm);
+            if (!lowest || !isVisibleEnough(lm[0], 0.40)) return 0;
+            return Math.abs(lowest.y - lm[0].y) * canvasElement.height;
+        }
+
+        function getTorsoCenters(lm) {
+            return {
+                shoulderCenter: getMidpoint(lm[11], lm[12]),
+                hipCenter: getMidpoint(lm[23], lm[24]),
+            };
+        }
+
+        function getTorsoTiltRatio(lm) {
+            const { shoulderCenter, hipCenter } = getTorsoCenters(lm);
+            const dx = Math.abs(shoulderCenter.x - hipCenter.x) * canvasElement.width;
+            const dy = Math.abs(shoulderCenter.y - hipCenter.y) * canvasElement.height;
+            if (dy <= 0) return 999;
+            return dx / dy;
+        }
+
+        function getPoseBounds(lm) {
+            const visiblePoints = lm.filter(point => (point.visibility ?? 1) >= 0.35);
+            const xs = visiblePoints.map(point => point.x);
+            const ys = visiblePoints.map(point => point.y);
+            return {
+                minX: Math.min(...xs),
+                maxX: Math.max(...xs),
+                minY: Math.min(...ys),
+                maxY: Math.max(...ys),
+            };
+        }
+
+        function isHumanDetected(lm) {
+            const corePoints = [lm[0], lm[11], lm[12], lm[23], lm[24]];
+            const coreOk = corePoints.every(point => isVisibleEnough(point, HUMAN_VISIBILITY));
+            const hasLowerPoint = !!getLowestVisiblePoint(lm);
+            const bodyHeightPx = getBodyHeightPx(lm);
+            return coreOk && hasLowerPoint && bodyHeightPx > canvasElement.height * 0.42;
+        }
+
+        function commonPoseCheck(lm, mode = 'front') {
+            if (!isHumanDetected(lm)) {
+                return { ok: false, message: 'Hãy đứng sao cho thấy rõ đầu, vai, hông và phần chân' };
+            }
+
+            const { shoulderCenter, hipCenter } = getTorsoCenters(lm);
+            const bodyCenterX = (shoulderCenter.x + hipCenter.x) / 2;
+            if (bodyCenterX < 0.32 || bodyCenterX > 0.68) {
+                return { ok: false, message: 'Hãy đứng vào gần giữa khung hình hơn' };
+            }
+
+            const bounds = getPoseBounds(lm);
+            if (bounds.minX < 0.03 || bounds.maxX > 0.97 || bounds.minY < 0.02 || bounds.maxY > 0.985) {
+                return { ok: false, message: 'Lùi hoặc chỉnh người để toàn thân nằm gọn trong khung' };
+            }
+
+            const bodyHeightPx = getBodyHeightPx(lm);
+            const bodyHeightRatio = bodyHeightPx / canvasElement.height;
+            if (bodyHeightRatio < 0.48) {
+                return { ok: false, message: 'Bạn đang đứng hơi xa, hãy tiến lại gần một chút' };
+            }
+            if (bodyHeightRatio > 0.95) {
+                return { ok: false, message: 'Bạn đang đứng hơi gần, hãy lùi ra một chút' };
+            }
+
+            const shoulderLevelDiff = Math.abs(lm[11].y - lm[12].y);
+            const hipLevelDiff = Math.abs(lm[23].y - lm[24].y);
+            const levelThreshold = mode === 'front' ? 0.055 : 0.075;
+
+            if (shoulderLevelDiff > levelThreshold) {
+                return { ok: false, message: 'Hãy giữ phần vai cân hơn một chút' };
+            }
+            if (hipLevelDiff > levelThreshold) {
+                return { ok: false, message: 'Hãy giữ phần hông cân và đứng vững hơn' };
+            }
+
+            const torsoTiltRatio = getTorsoTiltRatio(lm);
+            const tiltThreshold = mode === 'front' ? 0.14 : 0.18;
+            if (torsoTiltRatio > tiltThreshold) {
+                return {
+                    ok: false,
+                    message: mode === 'front'
+                        ? 'Bạn đang hơi nghiêng người, hãy đứng thẳng hơn'
+                        : 'Bạn đang chúi người ra trước, hãy dựng lưng thẳng hơn'
+                };
+            }
+
+            return { ok: true, message: 'Pose chung hợp lệ' };
+        }
+
+        function validateFrontPose(lm) {
+            const common = commonPoseCheck(lm, 'front');
+            if (!common.ok) return common;
+
+            const shoulderWidth = Math.abs(lm[11].x - lm[12].x);
+            const hipWidth = Math.abs(lm[23].x - lm[24].x);
+
+            if (shoulderWidth < 0.10 || hipWidth < 0.085) {
+                return { ok: false, message: 'Hãy quay chính diện hơn với camera' };
+            }
+
+            return { ok: true, message: 'Tư thế chính diện hợp lệ' };
+        }
+
+        function validateSidePose(lm) {
+            const common = commonPoseCheck(lm, 'side');
+            if (!common.ok) return common;
+
+            const shoulderWidth = Math.abs(lm[11].x - lm[12].x);
+            const hipWidth = Math.abs(lm[23].x - lm[24].x);
+
+            if (shoulderWidth > 0.16 || hipWidth > 0.12) {
+                return { ok: false, message: 'Hãy quay nghiêng rõ hơn gần 90 độ' };
+            }
+            if (shoulderWidth < 0.025 || hipWidth < 0.02) {
+                return { ok: false, message: 'Ảnh nghiêng chưa ổn định, hãy đứng yên hơn' };
+            }
+
+            return { ok: true, message: 'Tư thế nghiêng hợp lệ' };
+        }
+
+        function percentileLinear(arr, p) {
+            if (!arr.length) return null;
+            const values = [...arr].sort((a, b) => a - b);
+            const idx = (values.length - 1) * p;
+            const lower = Math.floor(idx);
+            const upper = Math.ceil(idx);
+            if (lower === upper) return values[lower];
+            const weight = idx - lower;
+            return values[lower] * (1 - weight) + values[upper] * weight;
+        }
+
+        function extractTorsoSlices(lm, mode = 'front', correctionFactor = 1.0) {
+            const steps = mode === 'front'
+                ? [0.56, 0.60, 0.64, 0.68]
+                : [0.58, 0.62, 0.66, 0.70];
+
+            const widths = [];
+
+            for (const t of steps) {
+                const leftX = lm[11].x + (lm[23].x - lm[11].x) * t;
+                const rightX = lm[12].x + (lm[24].x - lm[12].x) * t;
+                const widthPx = Math.abs(rightX - leftX) * canvasElement.width;
+                if (widthPx > 0) widths.push(widthPx);
+            }
+
+            if (!widths.length) return null;
+
+            const p30 = percentileLinear(widths, 0.30);
+            const p50 = percentileLinear(widths, 0.50);
+            const spreadPx = Math.max(...widths) - Math.min(...widths);
+
+            return {
+                stableWidthPx: ((p30 + p50) / 2) * correctionFactor,
+                spreadPx
+            };
+        }
+
+        function extractFrontMetrics(lm, heightCm) {
+            const shoulderPx = Math.abs(lm[11].x - lm[12].x) * canvasElement.width;
+            const hipPx = Math.abs(lm[23].x - lm[24].x) * canvasElement.width;
+            const bodyHeightPx = getBodyHeightPx(lm);
+            const waistSlices = extractTorsoSlices(lm, 'front', FRONT_WAIST_CORRECTION);
+
+            if (!waistSlices || hipPx <= 0 || bodyHeightPx <= 0 || heightCm <= 0) return null;
+
+            const cmPerPx = heightCm / bodyHeightPx;
+            const waistPx = waistSlices.stableWidthPx;
+
+            return {
+                shoulderHipRatio: (shoulderPx / hipPx).toFixed(2),
+                waistHipRatio: (waistPx / hipPx).toFixed(2),
+                frontWaistWidthCm: waistPx * cmPerPx,
+                spreadPx: waistSlices.spreadPx
+            };
+        }
+
+        function extractSideMetrics(lm, heightCm) {
+            const bodyHeightPx = getBodyHeightPx(lm);
+            const waistSlices = extractTorsoSlices(lm, 'side', SIDE_WAIST_CORRECTION);
+
+            if (!waistSlices || bodyHeightPx <= 0 || heightCm <= 0) return null;
+
+            const cmPerPx = heightCm / bodyHeightPx;
+            return {
+                sideWaistDepthCm: waistSlices.stableWidthPx * cmPerPx,
+                spreadPx: waistSlices.spreadPx
+            };
+        }
+
+        function estimateEllipseCircumference(widthCm, depthCm) {
+            if (!widthCm || !depthCm || widthCm <= 0 || depthCm <= 0) return null;
+            const a = widthCm / 2, b = depthCm / 2;
+            return Math.max(0, Math.PI * (3 * (a + b) - Math.sqrt((3 * a + b) * (a + 3 * b))));
+        }
+
+        function fillFrontFields(metrics) {
+            document.getElementById('display_shoulder_hip_ratio').value = metrics.shoulderHipRatio;
+            document.getElementById('display_waist_hip_ratio').value = metrics.waistHipRatio;
+            document.getElementById('display_front_waist_width_cm').value = metrics.frontWaistWidthCm.toFixed(1);
+            document.getElementById('shoulder_hip_ratio').value = metrics.shoulderHipRatio;
+            document.getElementById('waist_hip_ratio').value = metrics.waistHipRatio;
+            document.getElementById('front_waist_width_cm').value = metrics.frontWaistWidthCm.toFixed(1);
+
+            ['display_shoulder_hip_ratio', 'display_waist_hip_ratio', 'display_front_waist_width_cm']
+                .forEach(id => document.getElementById(id).classList.add('auto-filled'));
+        }
+
+        function fillSideDebug(sideDepthCm) {
+            document.getElementById('display_side_waist_depth_cm').value = sideDepthCm.toFixed(1);
+            document.getElementById('side_waist_depth_cm').value = sideDepthCm.toFixed(1);
+            document.getElementById('display_side_waist_depth_cm').classList.add('auto-filled');
+        }
+
+        function setEstimatedWaistForBackend(waistCm) {
+            document.getElementById('estimated_waist_cm').value = waistCm.toFixed(1);
+            document.getElementById('display_estimated_waist_cm').value = waistCm.toFixed(1);
+            document.getElementById('display_estimated_waist_cm').classList.add('auto-filled');
+        }
+
+        function drawGuideBox() {
+            canvasCtx.strokeStyle = stage === 'front' ? 'rgba(52, 152, 219, 0.95)' : 'rgba(243, 156, 18, 0.95)';
+            canvasCtx.lineWidth = 3;
+            canvasCtx.strokeRect(
+                canvasElement.width * 0.16,
+                canvasElement.height * 0.05,
+                canvasElement.width * 0.68,
+                canvasElement.height * 0.88
+            );
+
+            canvasCtx.beginPath();
+            canvasCtx.setLineDash([8, 8]);
+            canvasCtx.moveTo(canvasElement.width * 0.5, canvasElement.height * 0.05);
+            canvasCtx.lineTo(canvasElement.width * 0.5, canvasElement.height * 0.93);
+            canvasCtx.strokeStyle = 'rgba(255,255,255,0.55)';
+            canvasCtx.lineWidth = 1.5;
+            canvasCtx.stroke();
+            canvasCtx.setLineDash([]);
+
+            canvasCtx.fillStyle = 'rgba(0,0,0,0.45)';
+            canvasCtx.fillRect(12, 12, 270, 36);
+            canvasCtx.fillStyle = '#ffffff';
+            canvasCtx.font = 'bold 16px Segoe UI';
+            canvasCtx.fillText(stage === 'front' ? 'CHÍNH DIỆN - GIỮ THẲNG' : 'NGHIÊNG 90° - KHÔNG CHÚI', 24, 36);
+        }
+
+        function startCamera() {
+            try {
+                getRequiredNumber('age_input', 'tuổi');
+                getRequiredNumber('height_input', 'chiều cao');
+                getRequiredNumber('weight_input', 'cân nặng');
+            } catch (err) {
+                alert(err.message);
+                return;
+            }
+
+            document.getElementById('start_cam_btn').style.display = 'none';
+            stage = 'front';
+            isScanned = false;
+            capturedFront = null;
+            clearHoldTimer();
+            resetOutputs();
+            setStepUI();
+            setStatus('Đang khởi động camera... Hãy chuẩn bị tư thế chính diện.', '#27ae60');
+
+            camera = new Camera(videoElement, {
+                onFrame: async () => { await pose.send({ image: videoElement }); },
+                width: 640,
+                height: 640
+            });
+
+            camera.start();
+            setTimeout(() => {
+                canvasElement.width = videoElement.videoWidth || 640;
+                canvasElement.height = videoElement.videoHeight || 640;
+            }, 800);
+        }
+
+        function onResults(results) {
+            if (isScanned) return;
+
+            canvasCtx.save();
+            canvasCtx.clearRect(0, 0, canvasElement.width, canvasElement.height);
+            drawGuideBox();
+
+            if (!results.poseLandmarks) {
+                clearHoldTimer();
+                if (stage === 'front') resetOutputs();
+                setStatus('Chưa tìm thấy người rõ ràng. Hãy đứng vào khung hình và đủ sáng hơn.', '#e67e22');
+                canvasCtx.restore();
+                return;
+            }
+
+            const lm = results.poseLandmarks;
+
+            canvasCtx.globalAlpha = 0.65;
+            for (let i = 0; i < lm.length; i++) {
+                if (!isVisibleEnough(lm[i], 0.35)) continue;
+                const x = lm[i].x * canvasElement.width;
+                const y = lm[i].y * canvasElement.height;
+                canvasCtx.beginPath();
+                canvasCtx.arc(x, y, 3, 0, 2 * Math.PI);
+                canvasCtx.fillStyle = '#00FF99';
+                canvasCtx.fill();
+            }
+
+            const heightCm = parseFloat(document.getElementById('height_input').value || '0');
+
+            if (stage === 'front') {
+                const frontMetrics = extractFrontMetrics(lm, heightCm);
+                if (frontMetrics) fillFrontFields(frontMetrics);
+
+                const check = validateFrontPose(lm);
+                if (!frontMetrics) {
+                    clearHoldTimer();
+                    setStatus('Chưa trích xuất được dữ liệu chính diện từ camera.', '#e67e22');
+                    canvasCtx.restore();
+                    return;
+                }
+
+                if (frontMetrics.spreadPx > canvasElement.width * 0.045) {
+                    clearHoldTimer();
+                    setStatus('Phần eo đang dao động nhiều, hãy giữ yên hơn một chút.', '#e67e22');
+                    canvasCtx.restore();
+                    return;
+                }
+
+                if (!check.ok) {
+                    clearHoldTimer();
+                    setStatus(`${check.message} | Vai/Hông: ${frontMetrics.shoulderHipRatio} | Eo/Hông: ${frontMetrics.waistHipRatio}`, '#e67e22');
+                    canvasCtx.restore();
+                    return;
+                }
+
+                setStatus(`✅ Chính diện hợp lệ. Vai/Hông: ${frontMetrics.shoulderHipRatio} | Eo/Hông: ${frontMetrics.waistHipRatio} | Giữ yên ${HOLD_MS/1000} giây...`, '#e74c3c');
+
+                if (!holdTimer) {
+                    holdTimer = setTimeout(() => {
+                        capturedFront = extractFrontMetrics(lm, heightCm);
+                        clearHoldTimer();
+
+                        if (!capturedFront) {
+                            setStatus('Không lưu được ảnh chính diện. Hãy thử lại.', '#e67e22');
+                            return;
+                        }
+
+                        fillFrontFields(capturedFront);
+                        stage = 'side';
+                        setStepUI();
+                        setStatus('✅ Đã chụp chính diện. Bây giờ quay nghiêng 90°, giữ lưng thẳng và không chúi bụng ra trước.', '#27ae60');
+                    }, HOLD_MS);
+                }
+            } else if (stage === 'side') {
+                const sideMetrics = extractSideMetrics(lm, heightCm);
+                if (sideMetrics) fillSideDebug(sideMetrics.sideWaistDepthCm);
+
+                const check = validateSidePose(lm);
+                if (!sideMetrics) {
+                    clearHoldTimer();
+                    setStatus('Chưa trích xuất được dữ liệu ảnh nghiêng từ camera.', '#e67e22');
+                    canvasCtx.restore();
+                    return;
+                }
+
+                if (capturedFront) {
+                    const liveEstimatedWaist = estimateEllipseCircumference(
+                        capturedFront.frontWaistWidthCm,
+                        sideMetrics.sideWaistDepthCm
+                    );
+                    if (liveEstimatedWaist) setEstimatedWaistForBackend(liveEstimatedWaist);
+                }
+
+                if (sideMetrics.spreadPx > canvasElement.width * 0.038) {
+                    clearHoldTimer();
+                    setStatus('Eo đang dao động vì bạn chưa đứng yên hoặc đang hơi chúi người.', '#e67e22');
+                    canvasCtx.restore();
+                    return;
+                }
+
+                if (!check.ok) {
+                    clearHoldTimer();
+                    const liveWaist = document.getElementById('display_estimated_waist_cm').value || '--';
+                    setStatus(`${check.message} | Eo ước lượng hiện tại: ${liveWaist} cm`, '#e67e22');
+                    canvasCtx.restore();
+                    return;
+                }
+
+                const liveWaist = document.getElementById('display_estimated_waist_cm').value || '--';
+                setStatus(`✅ Nghiêng hợp lệ | Eo ước lượng: ${liveWaist} cm | Giữ yên ${HOLD_MS/1000} giây...`, '#e74c3c');
+
+                if (!holdTimer) {
+                    holdTimer = setTimeout(() => {
+                        const finalSide = extractSideMetrics(lm, heightCm);
+                        clearHoldTimer();
+
+                        if (!capturedFront || !finalSide) {
+                            setStatus('Không lưu được ảnh nghiêng. Hãy thử lại.', '#e67e22');
+                            return;
+                        }
+
+                        fillSideDebug(finalSide.sideWaistDepthCm);
+
+                        const estimatedWaist = estimateEllipseCircumference(
+                            capturedFront.frontWaistWidthCm,
+                            finalSide.sideWaistDepthCm
+                        );
+
+                        if (!estimatedWaist) {
+                            setStatus('Không ước lượng được vùng eo. Hãy chụp lại.', '#e67e22');
+                            return;
+                        }
+
+                        setEstimatedWaistForBackend(estimatedWaist);
+                        stage = 'done';
+                        isScanned = true;
+                        setStepUI();
+                        setStatus('🚀 Đã đủ 2 tư thế. Đang gửi dữ liệu phân tích...', '#27ae60');
+
+                        if (camera) camera.stop();
+                        document.getElementById('main-form').submit();
+                    }, HOLD_MS);
+                }
+            }
+
+            canvasCtx.restore();
+        }
+    </script>
+</body>
+</html>

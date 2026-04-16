@@ -1,0 +1,404 @@
+{
+  "underweight": {
+    "title": "Lịch ăn 7 ngày cho thể trạng thiếu cân",
+    "goal": "Ưu tiên tăng năng lượng sạch, tăng cơ nhẹ và tránh bỏ bữa.",
+    "principles": [
+      "Giữ 3 bữa chính + 2 bữa phụ mỗi ngày.",
+      "Mỗi bữa đều có đạm: trứng, sữa, thịt nạc, cá, đậu hũ.",
+      "Thêm calo lành mạnh bằng sữa, bơ đậu phộng, hạt, sinh tố."
+    ],
+    "days": [
+      {
+        "day": "Thứ 2",
+        "breakfast": "Bánh mì trứng + sữa tươi + 1 quả chuối",
+        "lunch": "Cơm, ức gà áp chảo, canh bí đỏ, rau luộc",
+        "snack": "Sữa chua Hy Lạp + hạt điều",
+        "dinner": "Cá hồi, khoai lang, salad",
+        "focus": "Tăng calo sạch và ăn đủ đạm"
+      },
+      {
+        "day": "Thứ 3",
+        "breakfast": "Yến mạch nấu sữa + chuối + bơ đậu phộng",
+        "lunch": "Cơm, thịt bò xào rau củ, canh cải",
+        "snack": "Sinh tố xoài + sữa chua",
+        "dinner": "Mì nui sốt thịt bằm + trứng luộc",
+        "focus": "Tăng năng lượng nhưng dễ tiêu"
+      },
+      {
+        "day": "Thứ 4",
+        "breakfast": "Phở bò + 1 ly sữa",
+        "lunch": "Cơm, cá thu kho, đậu hũ sốt cà, rau xanh",
+        "snack": "Bánh mì nguyên cám + phô mai",
+        "dinner": "Cơm, thịt heo nạc rim, canh rau ngót",
+        "focus": "Ăn đều và không để bụng quá đói"
+      },
+      {
+        "day": "Thứ 5",
+        "breakfast": "2 trứng ốp la + bánh mì + sữa đậu nành",
+        "lunch": "Cơm, tôm rang, trứng hấp, canh chua",
+        "snack": "Chuối + hạnh nhân",
+        "dinner": "Cá basa áp chảo, cơm, rau xào",
+        "focus": "Tăng cơ nhẹ bằng đạm phân bổ đều"
+      },
+      {
+        "day": "Thứ 6",
+        "breakfast": "Bún cá + 1 hũ sữa chua",
+        "lunch": "Cơm, thịt gà, canh khoai tây cà rốt",
+        "snack": "Sinh tố bơ ít đường",
+        "dinner": "Cơm, đậu hũ non, thịt bò cuộn nấm",
+        "focus": "Ưu tiên món mềm, dễ ăn"
+      },
+      {
+        "day": "Thứ 7",
+        "breakfast": "Yến mạch qua đêm + sữa + nho khô",
+        "lunch": "Cơm, sườn non, canh rau dền, salad",
+        "snack": "Bánh gạo + phô mai",
+        "dinner": "Miến gà + 1 quả kiwi",
+        "focus": "Tăng năng lượng nhưng không quá ngấy"
+      },
+      {
+        "day": "Chủ nhật",
+        "breakfast": "Bánh cuốn + trứng + sữa",
+        "lunch": "Cơm, cá ngừ sốt cà, canh bí xanh",
+        "snack": "Sữa tươi + các loại hạt",
+        "dinner": "Cháo thịt bằm bí đỏ + rau củ hấp",
+        "focus": "Ngày phục hồi tiêu hóa, vẫn đủ năng lượng"
+      }
+    ]
+  },
+  "normal": {
+    "title": "Lịch ăn 7 ngày cho thể trạng bình thường",
+    "goal": "Giữ cân ổn định, kiểm soát mỡ bụng và duy trì năng lượng tốt.",
+    "principles": [
+      "Mỗi bữa có 1 nguồn đạm, 1 nguồn tinh bột vừa phải và nhiều rau.",
+      "Hạn chế nước ngọt, trà sữa và đồ chiên quá thường xuyên.",
+      "Ăn tối sớm hơn và đi bộ nhẹ sau bữa tối nếu có thể."
+    ],
+    "days": [
+      {
+        "day": "Thứ 2",
+        "breakfast": "Yến mạch, sữa chua, trái cây",
+        "lunch": "Cơm, cá hấp, rau luộc, canh",
+        "snack": "Táo + 1 nắm hạt",
+        "dinner": "Ức gà áp chảo, khoai lang, salad",
+        "focus": "Giữ năng lượng đều cả ngày"
+      },
+      {
+        "day": "Thứ 3",
+        "breakfast": "Bánh mì nguyên cám + trứng + dưa leo",
+        "lunch": "Cơm, thịt nạc, canh cải, rau xào",
+        "snack": "Sữa chua không đường",
+        "dinner": "Bún gạo lứt + tôm + rau",
+        "focus": "Tinh bột vừa đủ, ưu tiên đạm sạch"
+      },
+      {
+        "day": "Thứ 4",
+        "breakfast": "Phở gà ít bánh + thêm rau",
+        "lunch": "Cơm, cá ngừ, đậu hũ, canh bí",
+        "snack": "Chuối",
+        "dinner": "Salad cá hồi + bắp + khoai tây nhỏ",
+        "focus": "Bữa tối gọn hơn bữa trưa"
+      },
+      {
+        "day": "Thứ 5",
+        "breakfast": "2 trứng luộc + sữa đậu nành + bánh mì",
+        "lunch": "Cơm, thịt bò xào nấm, canh rau",
+        "snack": "Cam hoặc ổi",
+        "dinner": "Canh chua cá, cơm nhỏ, rau luộc",
+        "focus": "Ăn đa dạng nhưng không quá tải"
+      },
+      {
+        "day": "Thứ 6",
+        "breakfast": "Bún bò phần vừa",
+        "lunch": "Cơm, gà nướng, rau trộn",
+        "snack": "Sữa chua Hy Lạp",
+        "dinner": "Đậu hũ sốt nấm + bí đỏ hấp",
+        "focus": "Giữ hệ tiêu hóa nhẹ nhàng"
+      },
+      {
+        "day": "Thứ 7",
+        "breakfast": "Overnight oats + hạt chia",
+        "lunch": "Cơm, tôm hấp, canh cải, su su luộc",
+        "snack": "Lê hoặc táo",
+        "dinner": "Miến gà rau củ",
+        "focus": "Ngày cân bằng, ít dầu mỡ"
+      },
+      {
+        "day": "Chủ nhật",
+        "breakfast": "Bánh cuốn + 1 quả trứng",
+        "lunch": "Cơm gia đình vừa phải, nhiều rau",
+        "snack": "Hạt hạnh nhân",
+        "dinner": "Súp bí đỏ + cá áp chảo",
+        "focus": "Duy trì đều, không ăn bù cuối tuần"
+      }
+    ]
+  },
+  "overweight": {
+    "title": "Lịch ăn 7 ngày cho thể trạng thừa cân",
+    "goal": "Giảm mỡ nhẹ, giữ no lâu và tránh mất cơ.",
+    "principles": [
+      "Giảm bớt tinh bột tinh chế, tăng rau và đạm nạc.",
+      "Đồ uống ưu tiên nước lọc, trà nhạt, cà phê ít đường.",
+      "Ăn chậm, chia khẩu phần hợp lý, không nhịn đói quá lâu."
+    ],
+    "days": [
+      {
+        "day": "Thứ 2",
+        "breakfast": "2 trứng luộc + 1 lát bánh mì nguyên cám + dưa leo",
+        "lunch": "Nửa chén cơm, ức gà, rau luộc, canh",
+        "snack": "Táo",
+        "dinner": "Cá hấp, salad, khoai lang nhỏ",
+        "focus": "Giảm nhẹ tinh bột, tăng no lâu"
+      },
+      {
+        "day": "Thứ 3",
+        "breakfast": "Sữa chua Hy Lạp + yến mạch + berries",
+        "lunch": "Cơm nhỏ, thịt bò xào bông cải",
+        "snack": "1 quả cam",
+        "dinner": "Canh gà nấm + rau trộn",
+        "focus": "Ưu tiên đạm và rau trong 2 bữa chính"
+      },
+      {
+        "day": "Thứ 4",
+        "breakfast": "Phở gà ít bánh, không thêm nước ngọt",
+        "lunch": "Cơm gạo lứt nhỏ, cá thu, canh bí",
+        "snack": "Dưa hấu lượng vừa",
+        "dinner": "Đậu hũ non sốt nấm + cải luộc",
+        "focus": "Giữ bụng nhẹ vào buổi tối"
+      },
+      {
+        "day": "Thứ 5",
+        "breakfast": "Yến mạch nấu sữa không đường + chuối nửa quả",
+        "lunch": "Ức gà áp chảo, salad lớn, bắp nửa trái",
+        "snack": "Hạt rang không muối",
+        "dinner": "Tôm hấp, rau củ luộc, khoai lang nhỏ",
+        "focus": "Ăn đủ nhưng tránh dư năng lượng"
+      },
+      {
+        "day": "Thứ 6",
+        "breakfast": "Bánh mì nguyên cám + trứng ốp la",
+        "lunch": "Nửa chén cơm, cá hồi, rau xào ít dầu",
+        "snack": "Sữa chua không đường",
+        "dinner": "Miến rau củ + thịt nạc",
+        "focus": "Cắt bớt đồ chiên và trà sữa"
+      },
+      {
+        "day": "Thứ 7",
+        "breakfast": "Bún cá phần nhỏ",
+        "lunch": "Cơm nhỏ, thịt nạc kho, canh cải xanh",
+        "snack": "Ổi",
+        "dinner": "Salad gà xé + súp rau",
+        "focus": "Đẩy mạnh chất xơ để no lâu"
+      },
+      {
+        "day": "Chủ nhật",
+        "breakfast": "2 trứng + cà chua + sữa đậu nành không đường",
+        "lunch": "Bữa gia đình nhưng giảm nửa phần cơm",
+        "snack": "Táo xanh",
+        "dinner": "Canh chua cá + rau luộc",
+        "focus": "Cuối tuần vẫn giữ khẩu phần vừa phải"
+      }
+    ]
+  },
+  "obesity": {
+    "title": "Lịch ăn 7 ngày cho thể trạng béo phì",
+    "goal": "Ổn định đường ăn, giảm mỡ bền vững và bảo vệ sức khỏe chuyển hóa.",
+    "principles": [
+      "Không nhịn ăn cực đoan; chỉ cần giảm vừa phải nhưng làm đều mỗi ngày.",
+      "Mỗi bữa ưu tiên rau + đạm trước, tinh bột ăn sau với lượng nhỏ hơn.",
+      "Tránh nước ngọt, đồ chiên, ăn khuya và bữa 'thưởng' quá đà."
+    ],
+    "days": [
+      {
+        "day": "Thứ 2",
+        "breakfast": "Trứng luộc + sữa chua không đường + dưa leo",
+        "lunch": "Nửa chén cơm, cá hấp, rau luộc, canh",
+        "snack": "Ổi",
+        "dinner": "Ức gà áp chảo + salad lớn",
+        "focus": "Bắt đầu tuần bằng bữa ăn gọn và sạch"
+      },
+      {
+        "day": "Thứ 3",
+        "breakfast": "Yến mạch + sữa không đường + hạt chia",
+        "lunch": "Đậu hũ sốt nấm, rau luộc, cơm nhỏ",
+        "snack": "Cam",
+        "dinner": "Canh rau + tôm hấp + bí đỏ lượng nhỏ",
+        "focus": "No lâu nhưng không nặng bụng"
+      },
+      {
+        "day": "Thứ 4",
+        "breakfast": "Phở gà ít bánh, không quẩy",
+        "lunch": "Cơm nhỏ, thịt bò xào cải, canh bí",
+        "snack": "Táo",
+        "dinner": "Salad cá ngừ + súp rau",
+        "focus": "Ưu tiên bữa tối thật nhẹ"
+      },
+      {
+        "day": "Thứ 5",
+        "breakfast": "2 trứng ốp la ít dầu + cà chua",
+        "lunch": "Ức gà nướng, rau củ hấp, khoai lang nhỏ",
+        "snack": "Sữa chua Hy Lạp",
+        "dinner": "Canh cải thịt bằm + rau xanh",
+        "focus": "Giữ đạm đủ để tránh mệt"
+      },
+      {
+        "day": "Thứ 6",
+        "breakfast": "Sữa đậu nành không đường + bánh mì nguyên cám 1 lát",
+        "lunch": "Cá basa, cơm nhỏ, cải thìa xào ít dầu",
+        "snack": "Dưa leo hoặc cà chua bi",
+        "dinner": "Tôm luộc + salad + canh",
+        "focus": "Cắt tối đa đồ uống có đường"
+      },
+      {
+        "day": "Thứ 7",
+        "breakfast": "Cháo yến mạch thịt bằm",
+        "lunch": "Cơm nhỏ, gà xé, canh rau ngót",
+        "snack": "Bưởi",
+        "dinner": "Đậu hũ, nấm, bông cải hấp",
+        "focus": "Ngày nhẹ tiêu hóa, tránh ăn bù"
+      },
+      {
+        "day": "Chủ nhật",
+        "breakfast": "Trứng + 1 quả chuối nhỏ",
+        "lunch": "Bữa gia đình: rau nhiều, cơm ít, không món chiên",
+        "snack": "Lê",
+        "dinner": "Súp bí đỏ + cá áp chảo",
+        "focus": "Duy trì đều kể cả cuối tuần"
+      }
+    ]
+  },
+  "false_normal": {
+    "title": "Lịch ăn 7 ngày cho kiểu mỡ ẩn / béo bụng tiềm ẩn",
+    "goal": "Siết nhẹ mỡ vùng bụng nhưng vẫn giữ cơ và sức sống.",
+    "principles": [
+      "Đạm cần rõ ràng ở cả 3 bữa: trứng, gà, cá, sữa chua, đậu hũ.",
+      "Giảm nước ngọt, trà sữa, bánh ngọt và thói quen ngồi lâu sau ăn.",
+      "Không cần ăn quá ít; mục tiêu là body recomposition chứ không phải ép cân."
+    ],
+    "days": [
+      {
+        "day": "Thứ 2",
+        "breakfast": "Sữa chua Hy Lạp + yến mạch + chuối nửa quả",
+        "lunch": "Cơm vừa, ức gà, rau luộc, canh",
+        "snack": "Táo",
+        "dinner": "Cá hồi + salad + khoai lang nhỏ",
+        "focus": "Giữ cơ và cắt bớt đường nhanh"
+      },
+      {
+        "day": "Thứ 3",
+        "breakfast": "2 trứng + bánh mì nguyên cám 1 lát",
+        "lunch": "Cơm vừa, thịt bò xào bông cải",
+        "snack": "1 nắm hạt",
+        "dinner": "Đậu hũ non sốt nấm + rau trộn",
+        "focus": "Tăng đạm để tránh tích mỡ"
+      },
+      {
+        "day": "Thứ 4",
+        "breakfast": "Phở gà ít bánh",
+        "lunch": "Cá thu kho, cơm nhỏ, rau cải",
+        "snack": "Cam",
+        "dinner": "Salad gà xé + súp rau",
+        "focus": "Tối gọn, không ăn bù"
+      },
+      {
+        "day": "Thứ 5",
+        "breakfast": "Yến mạch nấu sữa không đường",
+        "lunch": "Cơm gạo lứt nhỏ, tôm hấp, canh bí",
+        "snack": "Sữa chua không đường",
+        "dinner": "Ức gà, rau củ hấp",
+        "focus": "Hạn chế tinh bột muộn trong ngày"
+      },
+      {
+        "day": "Thứ 6",
+        "breakfast": "Bánh mì trứng + dưa leo",
+        "lunch": "Cơm vừa, cá áp chảo, salad",
+        "snack": "Ổi",
+        "dinner": "Miến nấm + thịt nạc",
+        "focus": "Ăn sạch để giảm mỡ trung tâm"
+      },
+      {
+        "day": "Thứ 7",
+        "breakfast": "Bún cá phần nhỏ",
+        "lunch": "Đậu hũ, thịt nạc, rau xào ít dầu",
+        "snack": "Hạt rang không muối",
+        "dinner": "Canh chua cá + rau luộc",
+        "focus": "Giảm dầu mỡ và ăn muộn"
+      },
+      {
+        "day": "Chủ nhật",
+        "breakfast": "Trứng luộc + sữa đậu nành không đường",
+        "lunch": "Bữa gia đình vừa phải, ưu tiên rau và đạm",
+        "snack": "Táo xanh",
+        "dinner": "Súp bí đỏ + cá nướng",
+        "focus": "Duy trì ổn định, không xả cuối tuần"
+      }
+    ]
+  },
+  "bodybuilder": {
+    "title": "Lịch ăn 7 ngày cho thể trạng cơ bắp",
+    "goal": "Giữ cơ, phục hồi tốt và hạn chế tăng mỡ ngoài ý muốn.",
+    "principles": [
+      "Đạm ổn định trong ngày, đặc biệt quanh thời điểm tập.",
+      "Tinh bột tập trung nhiều hơn ở bữa trước hoặc sau vận động.",
+      "Theo dõi vòng eo định kỳ để phân biệt tăng cơ với tăng mỡ."
+    ],
+    "days": [
+      {
+        "day": "Thứ 2",
+        "breakfast": "Yến mạch + whey/sữa + chuối",
+        "lunch": "Cơm, ức gà, rau, canh",
+        "snack": "Sữa chua Hy Lạp + hạt",
+        "dinner": "Cá hồi, khoai lang, salad",
+        "focus": "Nạp đạm đều để giữ cơ"
+      },
+      {
+        "day": "Thứ 3",
+        "breakfast": "Bánh mì nguyên cám + trứng + sữa",
+        "lunch": "Cơm, bò xào nấm, rau luộc",
+        "snack": "Trái cây + phô mai",
+        "dinner": "Mì nui thịt nạc + rau xanh",
+        "focus": "Tinh bột quanh thời điểm hoạt động"
+      },
+      {
+        "day": "Thứ 4",
+        "breakfast": "Phở bò + thêm trứng",
+        "lunch": "Cơm, cá ngừ, canh cải",
+        "snack": "Chuối + hạnh nhân",
+        "dinner": "Ức gà áp chảo, bắp, salad",
+        "focus": "Phục hồi cơ và kiểm soát mỡ"
+      },
+      {
+        "day": "Thứ 5",
+        "breakfast": "2 trứng + yến mạch + sữa chua",
+        "lunch": "Cơm, tôm hấp, rau củ",
+        "snack": "Sữa tươi ít đường",
+        "dinner": "Cá basa, cơm nhỏ, canh rau",
+        "focus": "Ngày nhẹ nhưng vẫn đủ đạm"
+      },
+      {
+        "day": "Thứ 6",
+        "breakfast": "Bún bò phần vừa",
+        "lunch": "Cơm, gà nướng, rau trộn",
+        "snack": "Sữa chua + chuối",
+        "dinner": "Salad cá hồi + khoai tây nhỏ",
+        "focus": "Giữ hiệu suất mà không dư calo"
+      },
+      {
+        "day": "Thứ 7",
+        "breakfast": "Overnight oats + hạt chia + sữa",
+        "lunch": "Cơm, thịt nạc, đậu hũ, canh",
+        "snack": "Táo + hạt điều",
+        "dinner": "Miến gà rau củ",
+        "focus": "Ăn sạch để giữ form"
+      },
+      {
+        "day": "Chủ nhật",
+        "breakfast": "Bánh cuốn + trứng",
+        "lunch": "Bữa gia đình cân bằng, đạm rõ ràng",
+        "snack": "Sữa chua Hy Lạp",
+        "dinner": "Súp rau + cá áp chảo",
+        "focus": "Phục hồi cuối tuần, tránh ăn quá tay"
+      }
+    ]
+  }
+}
